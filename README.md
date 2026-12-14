@@ -17,8 +17,8 @@ AutoEmu/
 │  └─ firmware/
 │     ├─ UPSTREAM.md       上游版本、提交、定制点自述
 │     ├─ build.py          官方构建脚本（产出 assets/auto-emu.zip）
-│     ├─ hekate/           easyworld/hekate 6.5.5 全量源码 + 本项目改动
-│     ├─ resources/        res.pak / thk.bin（CTCaer 官方配套，6.5.4→6.5.5 未变）
+│     ├─ hekate/           easyworld/hekate 6.5.6 全量源码 + 本项目改动
+│     ├─ resources/        res.pak / thk.bin（CTCaer 官方配套，6.5.4→6.5.6 均未变）
 │     └─ tests/            handoff_test.c / task_test.c 等主机侧测试
 ├─ patches/
 │  ├─ autotask.patch       相对上游提交 9bf0f7d0 的 unified diff（13 个文件）
@@ -76,7 +76,7 @@ AutoEmu/
 
   输入编号回车即可。直接回车 = 1。
   更新源：easyworld/hekate（简体中文界面，版本可能慢一点）
-  >> current baseline: hekate 6.5.5
+  >> current baseline: hekate 6.5.6
 
   Select [1-9 / h / 0 = quit]:
 ```
@@ -141,7 +141,7 @@ AutoEmu/
   没有 TTF、没有生成参数，就不可能复现出同一个 `res.pak`。
 
 所以 `res.pak` 只能从 GitHub Release 取。它同时是**跨版本稳定**的：
-6.5.4 与 6.5.5 的 `res.pak` 完全一致（`3570aa7a…`），`thk.bin` 也没变。
+6.5.4 / 6.5.5 / 6.5.6 的 `res.pak` 完全一致（`3570aa7a…`），`thk.bin` 也没变。
 
 ### 菜单 r 做什么
 
@@ -193,7 +193,7 @@ build.cmd onekey     :: 或直接 build.cmd d
 `d` 的目标是**可预期的出包**：输入（源码 + 两个素材）不动，产出就不该变。
 菜单 `7`（`sync --apply`）会**替换 baseline**、重打补丁，属于改变输入的操作：
 
-- 上游新版可能不兼容当前固件（例如 6.5.5 只支持 HOS 23.5.0）；
+- 上游新版只支持特定 HOS 上限（见该 release 说明里的 `Latest HOS supported`）；
 - 补丁可能冲突，需要人看差异再决定怎么合并；
 - 升级后必须重新实机验收，不能"编完就当能用"。
 
@@ -430,7 +430,7 @@ MBR 逐字段比对 —— 就是 Switch 侧报「SD卡与准备任务不一致�
 | 项 | 值 |
 |---|---|
 | 仓库 | `https://github.com/easyworld/hekate` |
-| 版本 | 简体中文 v6.5.5 / Nyx 1.9.5（2026-11-21 从 v6.5.4 同步） |
+| 版本 | 简体中文 v6.5.6 / Nyx 1.9.5（2026-12-14 从 v6.5.5 同步） |
 | 提交 | `9bf0f7d0eebc08acfb5b1845ba56aef82e430693` |
 | 许可 | GPL-2.0（`baseline/firmware/hekate/LICENSE`） |
 | 改动面 | 新增 2 文件 + 修改 11 文件，见 `patches/autotask.patch` |

@@ -1,7 +1,7 @@
 AutoEmu —— 自动创建 emuMMC 组件的源码工程（纯源码包）
 =====================================================
-打包时间 : 2026-11-21 22:23:36
-上游基线 : easyworld/hekate 6.5.5 / Nyx 1.9.5 @ ff0693843bf17e9a17e047cdda0fdfcd8ea5446a
+打包时间 : 2026-12-14 09:12:12
+上游基线 : easyworld/hekate 6.5.6 / Nyx 1.9.5 @ a66653c59b34b01a8bc52a9af6e7eb1cf461d94c
 许可     : GPL-2.0（见 baseline/firmware/hekate/LICENSE）
 
 本包只有源码，不含任何编译产物

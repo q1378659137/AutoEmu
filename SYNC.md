@@ -227,7 +227,7 @@ cd baseline && unzip -o .backup/hekate-6.5.4-20261120-234500.zip
 
 ---
 
-## 10. 2026-11-21 真实升级到 6.5.5（当前状态）
+## 10. 2026-11-21 真实升级到 6.5.5（历史记录）
 
 `baseline/` 现在是 **hekate 6.5.5 / Nyx 1.9.5 @ ff069384**，来自 easyworld。
 备份留了两份：`hekate-6.5.4-20261121-004420.zip`（升级前）和
@@ -338,3 +338,65 @@ $ python tools/sync.py --ref v6.5.5 --apply
 > 这次演练还抓到一个假结论：升级后 `MANIFEST.txt` 仍写"与发布件逐字节相同"，
 > 因为那句话是**写死的**。现已改成调用 `verify/summary.py` 实际比对后输出，
 > 找不到发布件就写"未比对"，不再假装相同。
+
+---
+
+## 11. 2026-12-14 升级到 6.5.6（当前状态）
+
+`baseline/` 现在是 **hekate 6.5.6 / Nyx 1.9.5 @ a66653c5**，来自 easyworld。
+备份：`baseline/.backup/hekate-6.5.5-20261214-090303.zip`（升级前那一版）。
+
+### 两边都出了 6.5.6，选了 easyworld
+
+| 源 | 版本 | 补丁 | 差异 | 代价 |
+|---|---|---|---|---|
+| **easyworld**（采用） | 6.5.6 @ `a66653c5` | 可干净应用 | 删除 0 / 内容不同 13 | 无 |
+| ctcaer | 6.5.6 @ `9bd66452` | 可干净应用 | **删除 5** / 内容不同 25 | 丢中文界面 |
+
+easyworld 的 13 个"内容不同"里，**11 个是我们的定制点**（`main.c`、`nyx.c`、
+`emummc_tools` 等），真正来自上游的只有 2 个：
+
+```
+M Versions.inc                     6.5.5 -> 6.5.6
+M bootloader/hos/pkg2_patches.inl  固件补丁数据
+```
+
+即这一版是 **pkg2 patches 更新**，Nyx 仍是 1.9.5。
+
+### 执行与结果
+
+```
+tools/sync.py --repo easyworld --ref v6.5.6 --apply      # 33 秒
+  重钉指纹 8 项 -> tests/easyworld-baseline.json（hashes unchanged，commit a66653c5）
+  PASS pinned easyworld Chinese UI ... fonts (hekate commit a66653c5)
+  已刷新 patches/overlay（13 个定制文件）
+  res.pak  无变化（405,504）    thk.bin  无变化（7,936）
+  已更新 UPSTREAM.md，删除 build-info.json
+build.cmd full                                           # 4 分 43 秒，rc=0
+```
+
+产物：
+
+| 文件 | 6.5.5 | 6.5.6 | 说明 |
+|---|---|---|---|
+| `hekate.bin` | 107,236 | **107,292** | +56 字节（版本号 + pkg2 补丁） |
+| `nyx.bin` | 1,410,409 | 1,410,409 | 不变（Nyx 1.9.5） |
+| `libsys_minerva.bso` | 147,380 | 147,380 | 不变 |
+| `libsys_lp0.bso` | 33,372 | 33,372 | 不变 |
+| `res.pak` / `thk.bin` | 405,504 / 7,936 | 同 | 不变 |
+
+`hekate.bin` 签名仍正确：偏移 280 `ICTC`、末尾 `ICTC49`；包内 `payload.bin` 与它逐字节相同。
+
+`build.cmd full` 末尾的 compare 报"与发布件不同"是**预期**（换了上游版本）。
+真正的判据：rc=0 + 三条上游指纹 PASS + 签名正确 + 包内 `sha256.json` 自洽。
+
+### 后续
+
+- 主程序资源包已替换为 6.5.6（`src/NsToolbox.App/NsToolbox.AutoEmu.zip` = 2,821,992 字节），
+  重编 0 错误；`dist/NS 电脑一键换包 2.3-还原版.exe` 重打并冒烟 PASS。
+- **未上真机**。6.5.6 支持的 HOS 上限见其 release 说明，换固件前先核对。
+- 回滚：解压 `baseline/.backup/hekate-6.5.5-20261214-090303.zip` 覆盖 `baseline/firmware/hekate/`。
+
+> 这次修文档时踩了本机一个坑：`cat >> SYNC.md <<EOF` **不是追加**，而是从偏移 0
+> 覆盖写入且不截断（静默、退出码 0），把文件头部 60 行盖掉了。已从源码包里的副本恢复。
+> 以后改任何文本一律用 Python 读改写或编辑器，不用 shell 重定向。

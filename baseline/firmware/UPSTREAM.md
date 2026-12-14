@@ -1,8 +1,8 @@
 # NS Toolbox 自动创建组件
 
-当前基于 easyworld/hekate 简体中文 v6.5.5 / Nyx 1.9.5：
-https://github.com/easyworld/hekate/tree/ff0693843bf17e9a17e047cdda0fdfcd8ea5446a
-这是 2026-10-30 查询时 master 和 v6.5.5 标签对应的最新提交；构建固定该提交，不在每次打包时自动追踪变化。
+当前基于 easyworld/hekate 简体中文 v6.5.6 / Nyx 1.9.5：
+https://github.com/easyworld/hekate/tree/a66653c59b34b01a8bc52a9af6e7eb1cf461d94c
+这是 2026-10-30 查询时 master 和 v6.5.6 标签对应的最新提交；构建固定该提交，不在每次打包时自动追踪变化。
 
 `hekate/` 包含完整对应源码与修改。许可证 GPL-2.0，见 `hekate/LICENSE`。
 中文界面、字体、原始分区检测与创建逻辑均取自该提交。
